@@ -1,10 +1,21 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function App(){
 
-  const  [text ,setText] = useState("");
-    const [todos,setTodos] = useState([]);
+    const  [text ,setText] = useState("");
+    // const [todos,setTodos] = useState([]);
+    const [todos, setTodos] = useState(JSON.parse(localStorage.getItem("todos")) || [])
     const [editIndex,setEditIndex] = useState(null)
+
+
+    useEffect(()=>{
+      localStorage.setItem("todos",JSON.stringify(todos));
+    },[todos])
+
+   useEffect(()=>{
+  const savedTodos = localStorage.getItem("todos")
+  setTodos(JSON.parse(savedTodos))
+  },[])
 
   function btnHandler (){
     if(editIndex !== null) {
@@ -48,7 +59,7 @@ setEditIndex(index)
           <div>
             <p>{todo}</p>
             <button onClick={()=>deleteTodoHandler(index)}>Delete todo</button>
-          <button onClick={()=>editTodo(todo, index)}>Edit todo</button>
+            <button onClick={()=>editTodo(todo, index)}>Edit todo</button>
 
           </div>
         )
